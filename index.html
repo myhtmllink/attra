@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你最吸引哪种性取向？｜精准到发麻版</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#fddde6;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:20px;
+  }
+  .box{
+    max-width:420px;
+    margin:0 auto;
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 32px rgba(255, 107, 157, 0.15);
+  }
+  .page{
+    display:none;padding:32px 24px;min-height:100vh;
+  }
+  .page.active{display:block}
+  .welcome{
+    text-align:center;padding-top:50px;
+  }
+  .welcome h1{
+    font-size:28px;
+    color:#222;
+    margin-bottom:10px;
+  }
+  .welcome p{
+    font-size:15px;
+    color:#ff5a8c;
+    margin-bottom:12px;
+    line-height:1.6;
+  }
+  .welcome .desc-box{
+    background:#fff7fb;
+    border:1px solid #ffe6f0;
+    border-radius:14px;
+    padding:16px;
+    margin:20px 0;
+    text-align:left;
+    font-size:14px;
+    color:#555;
+    line-height:1.6;
+  }
+  .welcome .desc-box strong{
+    color:#ff5a8c;
+    display:block;
+    margin-bottom:6px;
+  }
+  .btn-start{
+    background:linear-gradient(90deg,#ff6ba8,#ff94c2);
+    color:#fff;
+    border:none;
+    padding:18px;
+    border-radius:18px;
+    font-size:16px;
+    width:100%;
+    font-weight:500;
+  }
+  .question{
+    font-size:18px;
+    color:#222;
+    margin-bottom:24px;
+    font-weight:500;
+  }
+  .option{
+    background:#fff7fb;
+    color:#333;
+    padding:16px;
+    border-radius:14px;
+    margin:10px 0;
+    border:1px solid #ffe6f0;
+    font-size:15px;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .option.selected{
+    background:#ff6ba8;
+    color:#fff;
+    border-color:#ff6ba8;
+  }
+  .progress{
+    font-size:13px;
+    color:#ff8bb8;
+    margin-bottom:16px;
+  }
+  .res-title{
+    font-size:28px;
+    font-weight:600;
+    color:#222;
+    text-align:center;
+    margin-bottom:12px;
+  }
+  .res-desc{
+    font-size:16px;
+    color:#ff5a8c;
+    text-align:center;
+    margin-bottom:24px;
+    line-height:1.6;
+  }
+  .res-card{
+    margin:12px 0;
+    padding:20px;
+    border-radius:16px;
+    background:#fff7fb;
+    border:1px solid #ffe6f0;
+    line-height:1.8;
+  }
+  .res-card strong{
+    font-size:17px;
+    display:block;
+    margin-bottom:8px;
+    color:#ff5a8c;
+  }
+  .res-card .key{
+    color:#ff5a8c;
+    font-weight:600;
+  }
+  .quote{
+    background:#ffe6f0;
+    border-left:3px solid #ff6ba8;
+    padding:12px 15px;
+    border-radius:0 10px 10px 0;
+    margin:10px 0;
+    font-size:14px;
+    color:#d14a7a;
+  }
+  .radar{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
+  }
+  .radar-item{
+    width:48%;
+    background:#fff;
+    padding:10px;
+    border-radius:12px;
+    border:1px solid #ffe6f0;
+    font-size:12px;
+  }
+  .radar-item span{
+    display:block;
+  }
+  .radar-label{
+    color:#999;
+    margin-bottom:4px;
+  }
+  .radar-score{
+    color:#ff5a8c;
+    font-weight:bold;
+    font-size:14px;
+  }
+  .tag{
+    display:inline-block;
+    background:#ffe6f0;
+    color:#ff5a8c;
+    padding:10px 14px;
+    border-radius:14px;
+    margin:6px 4px 0 0;
+    font-size:13px;
+    font-weight:500;
+  }
+  .btn-restart{
+    margin-top:32px;
+    width:100%;
+    padding:18px;
+    background:linear-gradient(90deg,#ff6ba8,#ff94c2);
+    color:#fff;
+    border:none;
+    border-radius:18px;
+    font-size:16px;
+    font-weight:500;
+  }
+  .prev-btn{
+    margin-top:12px;
+    width:100%;
+    padding:14px;
+    background:#f7f8fa;
+    color:#333;
+    border:none;
+    border-radius:14px;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="page active" id="page-welcome">
+    <div class="welcome">
+      <h1>你最吸引哪种性取向？</h1>
+      <p>精准到发麻｜这就是真实的你</p>
+      
+      <div class="desc-box">
+        <strong>💡 这个测试有多准？</strong>
+        题目完全猜不到目的，结果精准戳中你的潜意识。
+        <br><br>
+        测完你会惊呼：<span class="key">"这就像在我身边装了摄像头！"</span>
+      </div>
+
+      <div class="desc-box">
+        <strong>📋 本次测试包含 9 种结果：</strong>
+        1. 异性恋<br>
+        2. 女同性恋（姬圈）<br>
+        3. 双性恋<br>
+        4. 智性恋<br>
+        5. 年上 / 保护型取向<br>
+        6. 泛性恋<br>
+        7. 精神性取向 / 浪漫无性恋<br>
+        8. 男同性恋<br>
+        9. 全取向通杀（万人迷）
+      </div>
+      
+      <button class="btn-start" onclick="startTest()">开始测试</button>
+    </div>
+  </div>
+
+  <div class="page" id="page-question">
+    <div class="progress" id="progress"></div>
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <button class="prev-btn" onclick="prevQuestion()">← 返回上一题</button>
+  </div>
+
+  <div class="page" id="result">
+    <div class="res-title" id="rt"></div>
+    <div class="res-desc" id="rd"></div>
+    <div id="resultContent"></div>
+    <div style="margin-top:20px" id="tags"></div>
+    <button class="btn-restart" onclick="restart()">再测一次</button>
+  </div>
+</div>
+
+<script>
+// 全新题目：更隐蔽、更意想不到、不暴露测试目的
+const questions = [
+  { q:"朋友迟到很久，你内心更像？", o:[
+    {t:"有点生气，但会假装没事", s:3},
+    {t:"直接表达不满，不内耗", s:2},
+    {t:"有点不安，怕对方出事", s:1},
+    {t:"无所谓，自己玩手机等", s:4}
+  ]},
+  { q:"你更讨厌哪种相处方式？", o:[
+    {t:"天天报备、查岗式亲密", s:2},
+    {t:"表面客气，内心疏远", s:3},
+    {t:"忽冷忽热，猜来猜去", s:1},
+    {t:"无脑吹捧，没有真话", s:4}
+  ]},
+  { q:"你难过时更倾向？", o:[
+    {t:"找人倾诉，说出来就好", s:3},
+    {t:"自己消化，不麻烦别人", s:2},
+    {t:"用买买买/吃东西治愈", s:1},
+    {t:"冷静复盘，想通为止", s:4}
+  ]},
+  { q:"你选伴侣更看重？", o:[
+    {t:"踏实靠谱，能过日子", s:3},
+    {t:"同频共振，精神契合", s:2},
+    {t:"第一眼感觉和颜值", s:1},
+    {t:"智商情商、认知层次", s:4}
+  ]},
+  { q:"别人对你的第一印象更接近？", o:[
+    {t:"温柔好说话，没攻击性", s:3},
+    {t:"有点冷，不好接近", s:2},
+    {t:"亮眼吸睛，气质特别", s:1},
+    {t:"成熟稳重，很靠谱", s:4}
+  ]},
+  { q:"面对追求者，你会？", o:[
+    {t:"礼貌回应，不吊着", s:3},
+    {t:"保持距离，观察很久", s:2},
+    {t:"凭感觉走，合眼缘就冲", s:1},
+    {t:"理性分析，不合适就拒", s:4}
+  ]},
+  { q:"你更向往的亲密关系是？", o:[
+    {t:"家人般安稳陪伴", s:3},
+    {t:"知己般互相理解", s:2},
+    {t:"心动不断的热恋感", s:1},
+    {t:"灵魂搭档，共同成长", s:4}
+  ]},
+  { q:"你在感情里更像？", o:[
+    {t:"照顾对方多一点", s:3},
+    {t:"独立平等，互不依附", s:2},
+    {t:"被宠着、被偏爱", s:1},
+    {t:"引导对方，一起变好", s:4}
+  ]},
+  { q:"你最不能接受？", o:[
+    {t:"被欺骗、被背叛", s:3},
+    {t:"被控制、失去自由", s:2},
+    {t:"生活平淡、毫无激情", s:1},
+    {t:"对方幼稚、拎不清", s:4}
+  ]},
+  { q:"你穿衣风格更偏？", o:[
+    {t:"温柔日常、舒服为主", s:3},
+    {t:"简约酷飒、有气场", s:2},
+    {t:"精致吸睛、氛围感", s:1},
+    {t:"低调质感、显成熟", s:4}
+  ]},
+  { q:"让你安心的瞬间是？", o:[
+    {t:"有人记得你的小习惯", s:3},
+    {t:"不用伪装，可以做自己", s:2},
+    {t:"被坚定选择和偏爱", s:1},
+    {t:"对方说话做事有逻辑", s:4}
+  ]},
+  { q:"别人借你东西不还，你会？", o:[
+    {t:"不好意思催，默默忍", s:3},
+    {t:"直接提醒，不内耗", s:2},
+    {t:"算了，以后不借就行", s:1},
+    {t:"分析原因，理性解决", s:4}
+  ]}
+];
+
+let current = 0;
+let answers = [];
+
+function calculateScores() {
+  const scores = { soft: 0, cool: 0, vibe: 0, wise: 0 };
+  answers.forEach((s, idx) => {
+    if ([0,1,3,6,11].includes(idx) && s === 3) scores.soft += 25;
+    if ([1,2,5,7,8].includes(idx) && s === 2) scores.cool += 25;
+    if ([0,3,4,6,9].includes(idx) && s === 1) scores.vibe += 25;
+    if ([2,5,8,10,11].includes(idx) && s === 4) scores.wise += 25;
+  });
+  return scores;
+}
+
+function startTest(){
+  current = 0;
+  answers = [];
+  showPage("page-question");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById("progress").innerText = `第 ${current+1}/${questions.length} 题`;
+  document.getElementById("question").innerText = q.q;
+  let html = "";
+  q.o.forEach((item,i)=>{
+    const selected = (answers[current] === item.s) ? "selected" : "";
+    html += `<div class="option ${selected}" onclick="choose(${i},${item.s})">${item.t}</div>`;
+  });
+  document.getElementById("options").innerHTML = html;
+}
+
+function choose(i,s){
+  let opts = document.querySelectorAll(".option");
+  opts.forEach(o=>o.classList.remove("selected"));
+  opts[i].classList.add("selected");
+  answers[current] = s;
+  setTimeout(()=>{
+    current++;
+    if(current < questions.length){
+      renderQuestion();
+    }else{
+      showResult();
+    }
+  },220);
+}
+
+function prevQuestion(){
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+}
+
+function showResult(){
+  showPage("result");
+  const scores = calculateScores();
+  let maxScore = Math.max(...Object.values(scores));
+  let type;
+  if (maxScore === scores.soft) type = 1;
+  else if (maxScore === scores.cool) type = 2;
+  else if (maxScore === scores.vibe) type = 3;
+  else if (maxScore === scores.wise) type = 4;
+  else if (scores.soft > 70 && scores.wise > 70) type = 9;
+  else if (scores.cool > 70 && scores.vibe > 70) type = 6;
+  else if (scores.soft > 70 && scores.vibe > 50) type = 5;
+  else if (scores.wise > 70 && scores.cool > 50) type = 7;
+  else type = 8;
+  getResult(type, scores);
+}
+
+function getResult(type, scores){
+  let title, desc, content, tags;
+  
+  const radarHTML = `
+    <div class="res-card">
+      <strong>📊 你的魅力基因雷达</strong>
+      <div class="radar">
+        <div class="radar-item"><span class="radar-label">温柔付出</span><span class="radar-score">${scores.soft}分</span></div>
+        <div class="radar-item"><span class="radar-label">独立酷飒</span><span class="radar-score">${scores.cool}分</span></div>
+        <div class="radar-item"><span class="radar-label">氛围颜值</span><span class="radar-score">${scores.vibe}分</span></div>
+        <div class="radar-item"><span class="radar-label">智慧成熟</span><span class="radar-score">${scores.wise}分</span></div>
+      </div>
+      <div class="quote">你的最高分维度，就是你最致命的吸引力来源。</div>
+    </div>
+  `;
+
+  switch(type){
+    case 1:
+      title="🌿 你最吸引：异性恋";
+      desc="精准命中！你是他们刻在骨子里的理想型。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你的选择里藏着极强的<span class='key'>安全感属性</span>：心软、懂事、不折腾、重安稳。</p>
+          <div class="quote">“你习惯替别人着想，宁愿自己委屈，也不想让场面尴尬。”</div>
+          <p>对追求稳定婚姻与家庭的异性恋来说，你不是一时心动，而是<span class='key'>想共度一生的人</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力（别人不敢说的）</strong>
+          <p>你情绪稳定、会照顾人、不作不闹，相处起来零压力。</p>
+          <p>你不说甜言蜜语，但行动永远靠谱。这种<span class='key'>踏实感</span>，在快餐式感情里非常稀缺。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 你记得别人的小习惯，温柔都藏在细节里<br>
+             • 不搞暧昧，边界感干净<br>
+             • 吵架不翻旧账、不冷暴力<br>
+             • 愿意为关系妥协，但有底线</p>
+        </div>
+      `;
+      tags="温柔理想型,安全感天花板,踏实专一,长择首选";
+      break;
+
+    case 2:
+      title="⚡ 你最吸引：女同性恋";
+      desc="姬圈天菜！你的气场藏着顶级性张力。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你独立、清醒、有边界，不依附任何人，自带一种<span class='key'>拽而不伤</span>的气质。</p>
+          <div class="quote">“你不需要被拯救，你自己就是靠山。”</div>
+          <p>姬圈最吃的就是这种<span class='key'>强大内核</span>：平等、尊重、不粘人、有自我。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你冷静、有态度、不讨好，越神秘越让人着迷。</p>
+          <p>你给的安全感不是依赖，而是<span class='key'>我懂你、我挺你、我陪你</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引她们的细节</strong>
+          <p>• 做事有分寸，情绪不失控<br>
+             • 外表清冷，内心专一<br>
+             • 尊重空间，不查岗不控制<br>
+             • 气场干净，不油腻不扭捏</p>
+        </div>
+      `;
+      tags="姬圈天菜,拽姐气场,独立清醒,斩女高手";
+      break;
+
+    case 3:
+      title="✨ 你最吸引：双性恋";
+      desc="男女通杀！你的魅力没有性别边界。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你极度看重<span class='key'>眼缘、气质、感觉</span>，本身就是氛围感本身。</p>
+          <div class="quote">“你不一定惊艳，但越看越上头，气质自带故事感。”</div>
+          <p>双性恋被<span class='key'>灵魂与魅力</span>吸引，而你刚好满足所有幻想。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>可甜可盐，可温柔可锋利，可塑性极强。</p>
+          <p>男生想保护你，女生想拥有你，你是<span class='key'>无差别心动体质</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 眼神干净又撩人，不自知<br>
+             • 穿搭有风格，辨识度高<br>
+             • 不被性别框架束缚<br>
+             • 温柔又有距离感</p>
+        </div>
+      `;
+      tags="氛围感天花板,男女通杀,可盐可甜,天生迷人";
+      break;
+
+    case 4:
+      title="📚 你最吸引：智性恋";
+      desc="灵魂捕手！你的脑子比颜值更性感。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你极度看重<span class='key'>认知、逻辑、三观、深度</span>，拒绝低质量社交。</p>
+          <div class="quote">“你宁愿高质量单身，也不跟思想不在一个层次的人凑合。”</div>
+          <p>智性恋爱的不是外表，是你<span class='key'>清醒通透的灵魂</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你能听懂潜台词，能聊深度话题，能提供情绪与认知双重价值。</p>
+          <p>对他们来说，和你聊天是<span class='key'>颅内高潮</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 说话有逻辑，不情绪化<br>
+             • 看人很准，不轻易被骗<br>
+             • 有自己的精神世界<br>
+             • 能引导对方成长</p>
+        </div>
+      `;
+      tags="智性恋天菜,灵魂共鸣,清醒通透,高认知";
+      break;
+
+    case 5:
+      title="🍬 你最吸引：年上 / 保护型取向";
+      desc="天生团宠！你一出现就激发保护欲。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你温柔、真诚、无害，偶尔有点小迷糊，让人忍不住想疼你。</p>
+          <div class="quote">“你懂事得让人心疼，又可爱得让人上瘾。”</div>
+          <p>年上最扛不住的就是你这种<span class='key'>纯粹又柔软</span>的人。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你不耍心机、不算计、直球又真诚。</p>
+          <p>在见惯世故的人眼里，你是<span class='key'>最珍贵的干净</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 情绪直白，开心就笑难过就说<br>
+             • 小事迷糊，大事懂事<br>
+             • 不索取，却很容易满足<br>
+             • 自带治愈感</p>
+        </div>
+      `;
+      tags="年上杀手,团宠体质,软萌治愈,保护欲拉满";
+      break;
+
+    case 6:
+      title="🌓 你最吸引：泛性恋";
+      desc="自由灵魂！你不被定义的样子最迷人。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你不在乎标签，只在乎感觉，活得真实又洒脱。</p>
+          <div class="quote">“你喜欢的是一个人，不是性别、年龄或身份。”</div>
+          <p>泛性恋最爱的就是你这种<span class='key'>打破规则的生命力</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你包容、开放、不judge，和你相处极度舒服。</p>
+          <p>你给对方最大的自由，也拥有最迷人的<span class='key'>松弛感</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 尊重所有不同，不偏见<br>
+             • 不被世俗眼光绑架<br>
+             • 灵魂自由，气质独特<br>
+             • 真诚不装</p>
+        </div>
+      `;
+      tags="自由灵魂,不被定义,小众高级,松弛感";
+      break;
+
+    case 7:
+      title="🌌 你最吸引：精神性取向";
+      desc="灵魂知己！你是极致的精神伴侣。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你慢热、理性、边界感强，追求<span class='key'>极致的精神契合</span>，而非身体冲动。</p>
+          <div class="quote">“一个眼神就懂，不必多说，不必靠近。”</div>
+          <p>精神取向的人，在你身上找到了<span class='key'>终极归属感</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你安静、克制、深度共情，是最好的倾听者与避风港。</p>
+          <p>你给的爱是<span class='key'>理解、陪伴、尊重</span>，不是占有。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 不强迫、不索取、不粘人<br>
+             • 能听懂没说出口的话<br>
+             • 情绪极度稳定<br>
+             • 灵魂干净纯粹</p>
+        </div>
+      `;
+      tags="灵魂伴侣,精神共鸣,慢热长情,高级浪漫";
+      break;
+
+    case 8:
+      title="🦋 你最吸引：男同性恋";
+      desc="精致搭子！你是他们心中的舒服天花板。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你干净、通透、有品味、高情商，没有攻击性与油腻感。</p>
+          <div class="quote">“你相处起来像春风，舒服、自然、不费力。”</div>
+          <p>他们最欣赏的就是你这种<span class='key'>温柔又有教养</span>的气质。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你审美在线、懂细节、会换位思考，真诚不套路。</p>
+          <p>对他们来说，你是<span class='key'>知己、搭子、灵魂好友</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你吸引他们的细节</strong>
+          <p>• 品味好，气质干净<br>
+             • 情商高，不尴尬不冒犯<br>
+             • 边界感清晰<br>
+             • 温柔但不软弱</p>
+        </div>
+      `;
+      tags="干净气质,高情商,精致品味,舒适感满分";
+      break;
+
+    case 9:
+      title="🪐 你最吸引：全取向通杀";
+      desc="满级万人迷！你是行走的心动制造机。";
+      content = `
+        ${radarHTML}
+        <div class="res-card">
+          <strong>🎯 为什么是这个结果？</strong>
+          <p>你的温柔、独立、氛围、智慧四项全拉满，<span class='key'>无短板顶配</span>。</p>
+          <div class="quote">“你能兼容所有人的喜欢，却不依附任何人。”</div>
+          <p>你不需要刻意吸引，你本身就是<span class='key'>吸引力本身</span>。</p>
+        </div>
+        <div class="res-card">
+          <strong>💘 你的真实魅力</strong>
+          <p>你可甜可酷、可温柔可强大、可深沉可俏皮。</p>
+          <p>异性恋爱你安稳，同性恋爱你灵魂，智性恋爱你头脑，泛性恋爱你自由。</p>
+        </div>
+        <div class="res-card">
+          <strong>✨ 你通杀所有人的细节</strong>
+          <p>• 气质多变，永远有新鲜感<br>
+             • 内核稳定，不卑不亢<br>
+             • 情商与智商双在线<br>
+             • 真诚又神秘</p>
+        </div>
+      `;
+      tags="万人迷,四项全能,通杀全场,天生焦点";
+      break;
+  }
+
+  document.getElementById('rt').innerText = title;
+  document.getElementById('rd').innerText = desc;
+  document.getElementById('resultContent').innerHTML = content;
+  document.getElementById('tags').innerHTML = tags.split(',').map(t=>`<span class="tag">${t}</span>`).join('');
+}
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function restart(){
+  showPage("page-welcome");
+}
+</script>
+</body>
+</html>
